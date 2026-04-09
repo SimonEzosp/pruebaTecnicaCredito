@@ -1,0 +1,50 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Credit API",
+    "description": "API para procesar solicitudes de crédito",
+    "version": "1.0.0"
+  },
+  "host": "credit-api.simonrodriguezospina5870.workers.dev",
+  "basePath": "/",
+  "schemes": ["https"],
+  "consumes": ["application/json"],
+  "produces": ["application/json"],
+  "paths": {
+    "/api/credit/process": {
+      "post": {
+        "summary": "Procesar solicitud de crédito",
+        "operationId": "ProcessCredit",
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "ticketId": { "type": "string" },
+                "dni": { "type": "string" },
+                "monto": { "type": "number" },
+                "callbackUrl": { "type": "string" }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Respuesta exitosa",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "ticketId": { "type": "string" },
+                "score": { "type": "number" },
+                "finalStatus": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
